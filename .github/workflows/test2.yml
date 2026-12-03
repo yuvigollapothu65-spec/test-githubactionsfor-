@@ -11,7 +11,7 @@ jobs:
           free -h
           df -h
           top -b -n 1
-          whomi
+          whoami
           touch filename.txt
       
     
