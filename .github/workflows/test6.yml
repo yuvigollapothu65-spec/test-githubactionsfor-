@@ -1,0 +1,10 @@
+name: test-6
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: git-checkout
+        run: |
+          git clone https://github.com/Yuvaraj-Gollapothu/web-calculator.git
+          ls
