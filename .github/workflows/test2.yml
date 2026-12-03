@@ -1,1 +1,18 @@
-
+name: test3
+on: workflow_dispatch
+jobs:
+  job-1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test the commands
+        run: |
+          echo "this the starting line"
+          echo "test the lines"
+          free -h
+          df -h
+          top
+          whomi
+          touch filename.txt
+      
+    
+  
