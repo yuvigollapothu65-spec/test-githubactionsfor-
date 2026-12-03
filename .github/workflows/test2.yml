@@ -10,7 +10,7 @@ jobs:
           echo "test the lines"
           free -h
           df -h
-          top
+          top -b -n 1
           whomi
           touch filename.txt
       
