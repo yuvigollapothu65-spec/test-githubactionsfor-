@@ -8,3 +8,13 @@ jobs:
         run: |
           git clone https://github.com/Yuvaraj-Gollapothu/web-calculator.git
           ls
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test-checkout
+        run: git clone https://github.com/Yuvaraj-Gollapothu/web-calculator.git
+      - name: test ls 
+        run: ls
+      - name: mvn-package
+        run: mvn clean package
+     
