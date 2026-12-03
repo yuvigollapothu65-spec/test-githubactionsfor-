@@ -13,6 +13,7 @@ jobs:
           top -b -n 1
           whoami
           touch filename.txt
+          ls
       
     
   
