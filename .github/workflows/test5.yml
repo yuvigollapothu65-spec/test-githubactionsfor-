@@ -1,1 +1,9 @@
-
+name: test5
+on: workflow_dispatch
+jobs:
+  jobs-5:
+    runs-on: ubuntu-latest
+    steps:
+        - run: df -h
+        - run: free -h
+        - run: date
