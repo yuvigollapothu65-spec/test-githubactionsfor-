@@ -9,7 +9,7 @@ jobs:
         with:
           repository: Yuvaraj-Gollapothu/web-calculator
       - name: java-version
-        uses: actions/setup-java@4
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
