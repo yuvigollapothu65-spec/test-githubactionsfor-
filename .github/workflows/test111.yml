@@ -13,4 +13,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: mvn-package
+        run: mvn clean package
+      - name: to check target and war file 
+        run: |
+          cd target
+          ls
           
