@@ -1,8 +1,9 @@
-name: test-1
+name: test
 on: workflow_dispatch
+env:
+  ENVIRONMENT: production
 jobs:
-  job-1:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: test-ubuntu
-        run: echo "welcome"
+      - run: echo "ENVIRONMENT is $ENVIRONMENT"
