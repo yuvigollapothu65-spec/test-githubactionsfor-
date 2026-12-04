@@ -6,6 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repositary: Yuvaraj-Gollapothu/web-calculator
+          repository: Yuvaraj-Gollapothu/web-calculator
       - name: check-dir
         run: ls
