@@ -1,11 +1,16 @@
-name: test-clone
+name: test-application
 on: workflow_dispatch
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: checkout-code
+        uses: actions/checkout@v4
         with:
           repository: Yuvaraj-Gollapothu/web-calculator
-      - name: check-dir
-        run: ls
+      - name: java-version
+        uses: actions/setup-java@4
+        with:
+          distribution: temurin
+          java-version: '17'
+          
