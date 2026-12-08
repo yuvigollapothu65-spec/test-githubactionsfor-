@@ -1,11 +1,13 @@
 name: test inputs
 on:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: "select environment"
-        required: true
-        default: dev
+  push:
+    branches:
+      - main
+      inputs:
+        environment:
+          description: "select environment"
+          required: true
+          default: dev
 jobs:
   test-evn:
     runs-on: ubuntu-latest
