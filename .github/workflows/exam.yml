@@ -23,4 +23,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: to work for the parameters
-        run: echo "test the artifact {{inputs.artifact_tag}} into env {{inputs.env}}"
+        run: echo "test the artifact ${{inputs.artifact_tag}} into env ${{inputs.env}}"
