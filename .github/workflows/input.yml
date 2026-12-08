@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        discription: "select environment"
+        description: "select environment"
         required: true
         default: dev
 jobs:
