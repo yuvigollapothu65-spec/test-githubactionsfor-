@@ -9,3 +9,6 @@ jobs:
           echo "the workflow triggered by ${{github.actor}}"
           echo "the repo name is ${{github.repository}}"
           echo "workflow name is ${{github.workflow}}"
+          echo "branch name is ${{github.ref_name}}"
+          echo "commit name is ${{github.sha}}"
+          echo "event name is ${{github.event_name}}"
