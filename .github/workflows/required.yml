@@ -1,0 +1,13 @@
+name: test-required
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: this for the required false
+        required: false
+jobs:
+  test-server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test the required actions
+        run: echo "run the server with required actions ${{ inputs.server}}"
