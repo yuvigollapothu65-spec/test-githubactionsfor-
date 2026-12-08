@@ -1,1 +1,10 @@
-
+name: test-context_variable
+on: push
+jobs:
+  test-varible:
+    runs-on: ubuntu-latest
+    steps:
+      - name: using context variables
+        run: |
+          echo "the workflow triggered by ${{github.actor}}"
+          echo "the repo name is ${{github.repository}}"
