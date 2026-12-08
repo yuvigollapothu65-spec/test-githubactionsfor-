@@ -1,1 +1,22 @@
-
+name: test the paramters with type choice and artifact tag
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "select environment"
+        required: true
+        default: dev
+        type: choice
+        options:
+          - dev
+          - test
+          - uat
+      artifact_tag:
+        description: select get tag to deploy
+        required: true
+jobs:
+  test-parameters:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the application background
+        run: echo "deploy the ${{inputs.artifact_tag}} app into ${{inputs.env}}"
