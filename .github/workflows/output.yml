@@ -1,0 +1,12 @@
+name: test the output
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: testing for vlaue
+        id: yuvi
+        run: echo "version=1.2" >> $GITHUB_OUTPUT
+    steps:
+      - name: call then value 
+        run: echo "the version" ${{steps.yuvi.outputs.version}}
