@@ -1,1 +1,17 @@
-
+name: if-test
+on:
+  push:
+    branches:
+      - main
+      - test
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test the if condition
+        if: github.ref == 'refs/heads/main'
+        run: echo "this is the main"
+      - name: this for manual testing
+        run: echo "test the manual"
+        
+      
