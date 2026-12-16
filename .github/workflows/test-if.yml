@@ -8,10 +8,10 @@ jobs:
     steps:
       - name: test the if condition with username
         if: github.actor == 'yuvigollapothu65-spec'
-        run: echo "this the user"
+        run: echo "this the user"${{github.actor}}
       - name: test the if with branch
         if: github.ref_name == 'main'
-        run: echo "this the branch"
+        run: echo "this the branch"${{github.ref_name}}
       - name: test the event
         if: github.event_name == 'workflow_dispatch'
-        run: echo "this the event"
+        run: echo "this the event"${{github.event_name}}
