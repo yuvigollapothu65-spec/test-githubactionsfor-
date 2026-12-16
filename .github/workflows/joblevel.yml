@@ -16,4 +16,12 @@ jobs:
     steps:
       - name : testing the output
         run: echo "version was ${{needs.build.outputs.version}}"
-        
+
+
+  test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name test the test job level
+        run: echo "version of test ${{needs.test.outputs.version}}"
+      
