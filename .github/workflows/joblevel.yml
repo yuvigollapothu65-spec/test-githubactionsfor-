@@ -7,9 +7,9 @@ jobs:
       version: ${{steps.step1.outputs.version}}
     runs-on: ubuntu-latest
     steps:
-      id: step1
-      - name: creating key value in github 
-        run: echo "version=1.2 >> $GITHUB_OUTPUT"
+      - name: test the key value thing 
+        id: step1
+        run: echo "version=1.2" >> $GITHUB_OUTPUT
   deploy:
     needs: build
     runs-on: ubuntu-latest
