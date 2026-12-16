@@ -19,7 +19,7 @@ jobs:
 
 
   test:
-    needs: deploy
+    needs: [build,deploy]
     runs-on: ubuntu-latest
     steps:
       - name: test the test job level
