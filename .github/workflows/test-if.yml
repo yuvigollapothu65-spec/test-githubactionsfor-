@@ -1,17 +1,17 @@
-name: if-test
+name: test-if
 on:
-  push:
-    branches:
-      - main
-      - test
+  workflow_dispatch:
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: test the if condition
-        if: github.ref == 'refs/heads/dev'
-        run: echo "this is the main"
-      - name: this for manual testing
-        run: echo "test the manual"
-        
-      
+      - name: test the if condition with username
+        if: github.actor == 'yuvigollapothu65-spec'
+        run: echo "this the user"
+      - name: test the if with branch
+        if: github.ref_name == 'main'
+        run: echo "this the branch"
+      - name: test the event
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "this the event"
