@@ -8,6 +8,8 @@ jobs:
     steps:
       - name: checkout code
         uses: actions/checkout@v4
+        with:
+          repositart: Yuvaraj-Gollapothu/web-calculator
       - name : setup java
         uses: actions/setup-java@v5
         with:
