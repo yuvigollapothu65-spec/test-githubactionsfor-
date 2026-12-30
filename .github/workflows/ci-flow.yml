@@ -1,1 +1,55 @@
+name: test the quality of code
+on:
+  workflow_dispatch:
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name : setup java
+        uses: actions/setup-java@v5
+        with:
+          distribution: termuin
+          java-version: '17'
+          cache: maven
+      - name: sonar-test-qualify
+        
+        env:
+        
+         SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+         SONAR_HOST_URL: ${{secrets.SONAR_HOST_URL}}
+        run: |
+          
+          mvn -B clean veify \
+          org.sonarsource.scanner.maven:sonar-maven-plugin-sonar: |
+          -Dsonar.projectKey=web-calculator \
+          -Dsonar.token=http://13.201.68.215:9000 \
+          -Dsonar.host.url=sqp_9daa67227a48eea4b69cb76be9960840b79a2fc5
+
+
+      - name: sonar-quality-gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+          SONAR_HOST_URL: ${{secrets.SONAR_TOKEN}}
+        with:
+          scanMetaDataReportFile: target/sonar/report-task.txt
+          pollingTimeoutSec: 300
+
+        
+      - name: nexus-store
+        env:
+          NEXUS_USERNAME: ${{secrets.NEXUS_USERNAME}}
+          NEXUS_PASSWORD: ${{secrets.NEXUS_PASSWORD}}
+
+        run: mvn -B -s settings.xml deploy DskipTests
+
+      - name: store artfact
+        uses: actions/artifact-upload@v4
+        with:
+          name: web-artifact
+          path: targets/*.war
+          retention-days: 7
