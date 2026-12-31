@@ -25,7 +25,7 @@ jobs:
          SONAR_HOST_URL: ${{secrets.SONAR_HOST_URL}}
         run: |
           
-          mvn -B clean veify \
+          mvn -B clean verify \
           org.sonarsource.scanner.maven:"sonar-maven-plugin-sonar:" |
           -Dsonar.projectKey=web-calculator \
           -Dsonar.token=//$SONAR_TOKEN \
