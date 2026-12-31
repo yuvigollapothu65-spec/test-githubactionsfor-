@@ -50,7 +50,7 @@ jobs:
 
         run: mvn -B -s settings.xml deploy -DskipTests
       - name: docker run image
-        run: docker build -t yuvi -f Dockerfile1
+        run: docker build -t yuvi -f Dockerfile1 .
 
 
       - name: list image
