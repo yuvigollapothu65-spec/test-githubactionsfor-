@@ -49,6 +49,12 @@ jobs:
           NEXUS_PASSWORD: ${{secrets.NEXUS_PASSWORD}}
 
         run: mvn -B -s settings.xml deploy -DskipTests
+      - name: docker run image
+        run: docker built -t yuvi -f Dockerfile1
+
+
+      - name: list image
+        run: docker images
 
       - name: store artfact
         uses: actions/upload-artifact@v4
