@@ -28,8 +28,8 @@ jobs:
           mvn -B clean veify \
           org.sonarsource.scanner.maven:"sonar-maven-plugin-sonar:" |
           -Dsonar.projectKey=web-calculator \
-          -Dsonar.token=http://SONAR_TOKEN \
-          -Dsonar.host.url=SONAR_HOST_URL
+          -Dsonar.token=//$SONAR_TOKEN \
+          -Dsonar.host.url=$SONAR_HOST_URL
 
 
       - name: sonar-quality-gate
