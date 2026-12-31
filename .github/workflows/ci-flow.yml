@@ -9,7 +9,8 @@ jobs:
       - name: checkout code
         uses: actions/checkout@v4
         with:
-          repositart: Yuvaraj-Gollapothu/web-calculator
+          repositary: Yuvaraj-Gollapothu/web-calculator
+          fetch-depth = 0
       - name : setup java
         uses: actions/setup-java@v5
         with:
@@ -25,10 +26,10 @@ jobs:
         run: |
           
           mvn -B clean veify \
-          org.sonarsource.scanner.maven:sonar-maven-plugin-sonar: |
+          org.sonarsource.scanner.maven:"sonar-maven-plugin-sonar:" |
           -Dsonar.projectKey=web-calculator \
-          -Dsonar.token=http://13.201.68.215:9000 \
-          -Dsonar.host.url=sqp_9daa67227a48eea4b69cb76be9960840b79a2fc5
+          -Dsonar.token=http://SONAR_TOKEN \
+          -Dsonar.host.url=SONAR_HOST_URL
 
 
       - name: sonar-quality-gate
@@ -47,7 +48,7 @@ jobs:
           NEXUS_USERNAME: ${{secrets.NEXUS_USERNAME}}
           NEXUS_PASSWORD: ${{secrets.NEXUS_PASSWORD}}
 
-        run: mvn -B -s settings.xml deploy DskipTests
+        run: mvn -B -s settings.xml deploy -DskipTests
 
       - name: store artfact
         uses: actions/upload-arrtifact@v4
