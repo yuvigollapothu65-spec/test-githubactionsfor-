@@ -54,5 +54,5 @@ jobs:
         uses: actions/upload-arrtifact@v4
         with:
           name: web-artifact
-          path: targets/*.war
+          path: target/*.war
           retention-days: 7
